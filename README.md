@@ -5,6 +5,6 @@ Placeholder info - will soon update with Docker features
 1. Run 
 ```
 npm i
-ng serve
+npx ng serve
 ```
 
