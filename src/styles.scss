@@ -37,4 +37,19 @@ ag-grid-angular {
 ::view-transition-old(count) {
   animation-name: -ua-view-transition-fade-out, rotate-out;
 }
+
+body.dark {
+  --interactive-bg: black;
+  --interactive-bg_disabled: gray;
+  --text-color: white;
+}
+
+body.light {
+  --interactive-bg: white;
+  --interactive-bg_disabled: light;
+  --standard-text-color: black;
+}
+
+.solid-button {
+  @apply bg-(--interactive-bg) disabled:bg-(--interactive-bg_disabled) text-(--standard-text-color);
 }

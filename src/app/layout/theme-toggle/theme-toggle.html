@@ -1,3 +1,5 @@
-<button class="w-full text-left cursor-pointer" (click)="toggle()">
-  {{isDark ? "Dark" : "Light"}}
-</button>
+<select (input)="onSelectChange($event)">
+  @for (themeName of Object.keys(themes); track themeName) {
+    <option value="{{themeName}}">{{ themeName }}</option>
+  }
+</select>
