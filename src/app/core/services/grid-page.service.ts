@@ -12,6 +12,10 @@ class GridPageRouteData {
 
 @Injectable({providedIn: "root"})
 export class GridPageService {
+  /*
+    Acquired via the outlet data
+  */
+  private originalSchema: ColDef[] | undefined;
   routeData = new GridPageRouteData();
   /*
    Used to access the array inside incoming data from the API.
@@ -67,6 +71,7 @@ export class GridPageService {
       .subscribe((data: any) => {
         if (data) {
           this.routeData = data;
+          this.originalSchema = data.schema;
           this.schema = data.schema;
           this.queryMethod = data.queryMethod;
           this.resetQuery();
@@ -116,6 +121,15 @@ query ${this.routeData.queryName}($limit: Int, $offset: Int) {
     this.query = this.query.concat("\n}");
 
     console.log(this.query);
+
+    const payloadFields = payload.map(colDef => colDef.name);
+
+    this.schema = this.originalSchema!
+      .filter((colDef) =>
+        payloadFields.includes(colDef.field!)
+      );
+
+    // console.log("matchingFields:\n", matchingFields);
 
     this.graphqlClient.query<any>(this.query, {limit: 10, offset: 1})
       .subscribe(({
